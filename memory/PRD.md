@@ -47,3 +47,4 @@
 - 2026-12-26: Slip Bill/Cash amounts now 3cm in from column edge (mr-[3cm]; PDF col 55mm w/ 30mm right pad).
 - 2026-12-26: Slip TOTAL + GST rows +40% (12->17px, PDF 9.5->13.3pt).
 - 2026-12-26: Slip TOTAL/GST reduced 20% (17->14px, PDF 10.6pt); PDF totals col widened to 56mm, bill/cash col 45mm w/ 20mm pad.
+- 2026-12-26: Slip GR/Transport/Pvt.Mark/Bags block: labels+values bold, equal size (13px preview, 10pt PDF).

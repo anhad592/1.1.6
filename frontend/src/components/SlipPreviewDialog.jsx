@@ -189,15 +189,15 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                       {/* Footer: transport/mark/bill-cash (left) + totals (right) */}
                       <div className="grid grid-cols-[1fr_minmax(200px,42%)] border-t-2 border-black">
                         <div className="border-r-2 border-black flex flex-col">
-                          <div className="px-3 py-1.5 space-y-0.5 text-[11px] flex-1">
+                          <div className="px-3 py-1.5 space-y-0.5 text-[13px] font-bold flex-1" data-testid="slip-dispatch-info">
                             {!isLudhianaSlip && (
-                              <div className="flex gap-2" data-testid="slip-gr"><span className="w-16">G.R.No.</span><span className="font-mono">{grNo || "—"}</span>{grDate && <span className="ml-auto">/ {grDate}</span>}</div>
+                              <div className="flex gap-2" data-testid="slip-gr"><span className="w-20 shrink-0">G.R.No.</span><span className="font-mono font-bold">{grNo || "—"}</span>{grDate && <span className="ml-auto">/ {grDate}</span>}</div>
                             )}
-                            <div className="flex gap-2"><span className="w-16 shrink-0">Transport</span><span className="font-bold uppercase" data-testid="slip-transport">{slipRow.raw.transport_name || party?.transport_name || "—"}</span></div>
+                            <div className="flex gap-2"><span className="w-20 shrink-0">Transport</span><span className="font-bold uppercase" data-testid="slip-transport">{slipRow.raw.transport_name || party?.transport_name || "—"}</span></div>
                             {!isLudhianaSlip && (
                               <>
-                                <div className="flex gap-2 items-baseline"><span className="w-16 shrink-0">{billMode ? "Bill No." : "Pvt.Mark"}</span><span className="font-extrabold text-[15px]" data-testid="slip-private-mark">{markValue || "—"}</span></div>
-                                <div className="flex gap-2"><span className="w-16 shrink-0">Bags</span><span className="font-bold tabular-nums" data-testid="slip-bag-count">{bagCount > 0 ? bagCount : "—"}</span></div>
+                                <div className="flex gap-2 items-baseline"><span className="w-20 shrink-0">{billMode ? "Bill No." : "Pvt.Mark"}</span><span className="font-bold" data-testid="slip-private-mark">{markValue || "—"}</span></div>
+                                <div className="flex gap-2"><span className="w-20 shrink-0">Bags</span><span className="font-bold tabular-nums" data-testid="slip-bag-count">{bagCount > 0 ? bagCount : "—"}</span></div>
                               </>
                             )}
                           </div>

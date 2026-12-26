@@ -944,16 +944,21 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
 
     # ---- Footer: GR / transport / mark / bags + bill/cash | totals ----
     right_w = 56 * mm
-    left_lines: List[Any] = []
+    s_info = st("e_info", 10, True, leading=13)  # GR / transport / mark / bags: same size, bold
+    info_rows: List[List[Any]] = []
     if not _is_ludhiana:
         gr_txt = esc(gr_number) if gr_number else "—"
         if gr_date:
             gr_txt += f"&nbsp;&nbsp;/&nbsp;&nbsp;{_fmt_date(gr_date)}"
-        left_lines.append(Paragraph(f"G.R.No.&nbsp;&nbsp;{gr_txt}", s_norm))
-    left_lines.append(Paragraph(f"Transport&nbsp;&nbsp;<b>{esc(transport_name or '—').upper()}</b>", s_norm))
+        info_rows.append(["G.R.No.", gr_txt])
+    info_rows.append(["Transport", esc(transport_name or "—").upper()])
     if not _is_ludhiana:
-        left_lines.append(Paragraph(f"{esc(mark_label)}&nbsp;&nbsp;<font size='12'><b>{esc(private_mark or '—')}</b></font>", st("e_mark", 8.5, leading=15)))
-        left_lines.append(Paragraph(f"Bags&nbsp;&nbsp;<b>{_fmt_num(bag_count) if bag_count else '—'}</b>", s_norm))
+        info_rows.append([esc(mark_label), esc(private_mark or "—")])
+        info_rows.append(["Bags", _fmt_num(bag_count) if bag_count else "—"])
+    left_lines = Table([[Paragraph(a, s_info), Paragraph(b, s_info)] for a, b in info_rows],
+                       colWidths=[23 * mm, (W - right_w) - 10 - 23 * mm])
+    left_lines.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
+                                    ("TOPPADDING", (0, 0), (-1, -1), 0.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5)]))
     left_rows: List[List[Any]] = [[left_lines]]
     if bill_required:
         bc = [[Paragraph("BILL AMOUNT", s_tot), Paragraph(money(bill_amount), s_tot_r)]]
