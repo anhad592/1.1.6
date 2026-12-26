@@ -430,8 +430,8 @@ export default function Products() {
                        <div className="space-y-2">
                          <div className="grid grid-cols-12 gap-2 text-[10px] uppercase tracking-wider font-bold text-slate-500 px-3 pb-1">
                            <div className="col-span-12 sm:col-span-6">{t("products.skuName")}</div>
-                           <div className="col-span-6 sm:col-span-3">{t("products.maxBag")}</div>
-                           <div className="col-span-12 sm:col-span-3 text-right">{t("common.actions")}</div>
+                           <div className="col-span-6 sm:col-span-2">{t("products.maxBag")}</div>
+                           <div className="col-span-12 sm:col-span-4 text-right">{t("common.actions")}</div>
                          </div>
                          {skuList.map((it) => {
                            const d = draftFor(it);
@@ -470,7 +470,7 @@ export default function Products() {
                                      : t("products.usesDefaultMax", { max: p.max_per_bag })}
                                  </div>
                                </div>
-                               <div className="col-span-6 sm:col-span-3">
+                               <div className="col-span-6 sm:col-span-2">
                                  <Input
                                    type="number"
                                    min="1"
@@ -481,7 +481,7 @@ export default function Products() {
                                    data-testid={`sku-max-${it.id}`}
                                    className="h-9 rounded-sm font-mono-num text-sm no-spinner" />
                                </div>
-                               <div className="col-span-12 sm:col-span-3 flex items-center justify-end gap-1.5 flex-wrap">
+                               <div className="col-span-12 sm:col-span-4 flex items-center justify-end gap-1.5 flex-wrap sm:flex-nowrap">
                                  <Button
                                    size="sm"
                                    onClick={() => saveItemBag(it)}
