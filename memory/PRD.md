@@ -43,3 +43,4 @@
 - 2026-12-26: Slip city line bold + 40% bigger (preview 12->17px w/ text-stroke, PDF 9->12.6pt bold).
 - 2026-12-26: Removed 'Duplicate Copy' from slip (preview/print/PDF).
 - 2026-12-26: Slip address line (often holds the city e.g. DELHI) bold + ~40% bigger (11->15px, PDF 12pt bold).
+- 2026-12-26: Slip Bill/Cash amounts shifted 1cm left (preview mr-[1cm], PDF right padding 10mm).
