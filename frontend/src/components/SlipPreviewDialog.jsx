@@ -211,9 +211,9 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                           )}
                         </div>
                         <div className="flex flex-col font-extrabold text-[12px]">
-                          <div className="flex justify-between px-3 py-1.5"><span>TOTAL</span><span className="tabular-nums" data-testid="slip-total">{lineAmount.toFixed(2)}</span></div>
+                          <div className="flex justify-between px-3 py-1.5 text-[14px]"><span>TOTAL</span><span className="tabular-nums" data-testid="slip-total">{lineAmount.toFixed(2)}</span></div>
                           {billRequired ? (
-                            <div className="flex justify-between px-3 py-1.5 flex-1"><span>GST</span><span className="tabular-nums" data-testid="slip-gst">{gst.toFixed(2)}</span></div>
+                            <div className="flex justify-between px-3 py-1.5 flex-1 text-[14px]"><span>GST</span><span className="tabular-nums" data-testid="slip-gst">{gst.toFixed(2)}</span></div>
                           ) : (
                             <div className="flex-1" />
                           )}

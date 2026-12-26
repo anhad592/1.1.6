@@ -943,7 +943,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         return t
 
     # ---- Footer: GR / transport / mark / bags + bill/cash | totals ----
-    right_w = 47 * mm
+    right_w = 56 * mm
     left_lines: List[Any] = []
     if not _is_ludhiana:
         gr_txt = esc(gr_number) if gr_number else "—"
@@ -959,22 +959,24 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         bc = [[Paragraph("BILL AMOUNT", s_tot), Paragraph(money(bill_amount), s_tot_r)]]
         if cash_amount > 2:
             bc.append([Paragraph("CASH AMOUNT", s_tot), Paragraph(money(cash_amount), s_tot_r)])
-        bct = Table(bc, colWidths=[(W - right_w) - 10 - 55 * mm, 55 * mm])
+        bct = Table(bc, colWidths=[(W - right_w) - 10 - 45 * mm, 45 * mm])
         # amounts sit 3 cm in from the column edge (closer to the labels)
         bct.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                                 ("RIGHTPADDING", (1, 0), (1, -1), 30 * mm),
+                                 ("RIGHTPADDING", (1, 0), (1, -1), 20 * mm),
                                  ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
         left_rows.append([bct])
     left_t = Table(left_rows, colWidths=[W - right_w])
     left_t.setStyle(TableStyle(pad + ([("LINEABOVE", (0, 1), (-1, 1), LW, colors.black)] if bill_required else [])))
 
     # No GST line when the party's price list does not need a bill amount.
-    tot_rows = [[Paragraph("TOTAL", s_tot), Paragraph(money(line_amount), s_tot_r)]]
+    s_tot_l, s_tot_lr = st("e_tot_l", 10.6, True), st("e_tot_lr", 10.6, True, 2)  # TOTAL / GST (+12% over base)
+    tot_rows = [[Paragraph("TOTAL", s_tot_l), Paragraph(money(line_amount), s_tot_lr)]]
     if bill_required:
-        tot_rows.append([Paragraph("GST", s_tot), Paragraph(money(gst), s_tot_r)])
+        tot_rows.append([Paragraph("GST", s_tot_l), Paragraph(money(gst), s_tot_lr)])
     tot_rows.append([Paragraph("G.&nbsp;TOTAL", s_gt), Paragraph(money(grand_total), s_gt_r)])
-    right_t = Table(tot_rows, colWidths=[right_w * 0.48, right_w * 0.52])
-    right_t.setStyle(TableStyle(pad + [("LINEABOVE", (0, -1), (-1, -1), LW, colors.black)]))
+    right_t = Table(tot_rows, colWidths=[21 * mm, right_w - 21 * mm])
+    right_t.setStyle(TableStyle(pad + [("LINEABOVE", (0, -1), (-1, -1), LW, colors.black),
+                                       ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4)]))
 
     t_foot = Table([[left_t, right_t]], colWidths=[W - right_w, right_w])
     t_foot.setStyle(TableStyle([("BOX", (0, 0), (-1, -1), LW, colors.black),
