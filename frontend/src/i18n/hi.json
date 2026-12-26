@@ -412,7 +412,7 @@
     "addSkuMaxOptional": "प्रति बैग अधिकतम (वैकल्पिक — डिफ़ॉल्ट {{def}})",
     "renameSku": "SKU का नाम बदलें",
     "deleteSku": "SKU हटाएँ",
-    "renameSkuTitle": "SKU का नाम बदलें",
+    "renameSkuTitle": "SKU बदलें",
     "renameSkuSub": "SKU नाम संपादित करें। ऑर्डर इतिहास ID द्वारा SKU से जुड़ा रहेगा।",
     "deleteProductTitle": "उत्पाद हटाएँ?",
     "deleteSkuTitle": "SKU हटाएँ?",

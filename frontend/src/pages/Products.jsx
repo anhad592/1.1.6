@@ -31,6 +31,8 @@ function groupItemsByProduct(items) {
   }, {});
 }
 
+const ITEM_UNITS = ["PCS", "SET", "KG", "DOZEN", "GRS"];
+
 export default function Products() {
   const { isAdmin, canAct } = useAuth();
   const canEditProducts = canAct("edit:products");
@@ -56,6 +58,7 @@ export default function Products() {
   const [editSku, setEditSku] = useState(null);
   const [editSkuName, setEditSkuName] = useState("");
   const [editSkuCode, setEditSkuCode] = useState("");
+  const [editSkuUnit, setEditSkuUnit] = useState("PCS");
   // Admin: BOM editor dialog
   const [bomFor, setBomFor] = useState(null);
   // Search query - filters both master products and their SKUs by name
@@ -262,12 +265,14 @@ export default function Products() {
     setEditSku(it);
     setEditSkuName(it.name);
     setEditSkuCode(it.product_code || "");
+    setEditSkuUnit(it.unit || "PCS");
   };
 
   const saveEditSku = async () => {
     if (!editSkuName.trim()) { toast.error(t("products.errors.nameRequired")); return; }
     try {
       const body = { name: editSkuName.trim() };
+      if (editSkuUnit !== (editSku.unit || "PCS")) body.unit = editSkuUnit;
       if (editSkuCode.trim().toUpperCase() !== (editSku.product_code || "")) {
         if (!editSkuCode.trim()) { toast.error("Product code is required"); return; }
         body.product_code = editSkuCode.trim();
@@ -448,6 +453,10 @@ export default function Products() {
                                        + Code
                                      </button>
                                    ) : null}
+                                   {it.unit && it.unit !== "PCS" && (
+                                     <span className="shrink-0 text-[10px] font-bold text-slate-700 bg-slate-100 border border-slate-300 px-1.5 py-0.5 rounded-sm"
+                                           data-testid={`sku-unit-${it.id}`}>{it.unit}</span>
+                                   )}
                                    {it.name}
                                    {hasOverride && (
                                      <span className="text-[9px] uppercase tracking-wider font-bold text-[#E65100] bg-orange-50 border border-orange-200 px-1.5 py-0.5 rounded-sm">
@@ -718,6 +727,18 @@ export default function Products() {
                      onChange={(e) => setEditSkuCode(e.target.value.toUpperCase())}
                      placeholder="e.g. SS-SPL-B"
                      data-testid="edit-sku-code" className="h-11 rounded-sm mt-1 font-mono-num" />
+            </div>
+            <div>
+              <Label className="text-xs font-bold uppercase">Unit (shown in slip "Per" column)</Label>
+              <div className="mt-1 flex flex-wrap gap-1.5" data-testid="edit-sku-unit">
+                {ITEM_UNITS.map((u) => (
+                  <button key={u} type="button" onClick={() => setEditSkuUnit(u)} aria-pressed={editSkuUnit === u}
+                          data-testid={`edit-sku-unit-${u}`}
+                          className={`h-10 px-4 rounded-sm border text-sm font-bold transition-colors ${editSkuUnit === u ? "bg-[#E65100] border-[#E65100] text-white" : "bg-white border-slate-300 text-slate-700 hover:bg-orange-50"}`}>
+                    {u}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
           <DialogFooter>

@@ -413,10 +413,22 @@ class SettingsUpdate(BaseModel):
     discrepancy_window_days: Optional[int] = None
 
 
+# Selling unit shown in the slip "Per" column.
+ITEM_UNITS = ["PCS", "SET", "KG", "DOZEN", "GRS"]
+
+
+def _clean_unit(u: Optional[str]) -> str:
+    v = (u or "PCS").strip().upper()
+    if v not in ITEM_UNITS:
+        raise HTTPException(status_code=400, detail=f"Unit must be one of {', '.join(ITEM_UNITS)}")
+    return v
+
+
 class ItemCreate(BaseModel):
     name: str
     product_id: str
     product_code: str = ""
+    unit: Optional[str] = "PCS"
     min_per_bag: Optional[int] = None  # SKU bag override (optional)
     max_per_bag: Optional[int] = None
 
@@ -427,6 +439,7 @@ class ItemEdit(BaseModel):
     name: Optional[str] = None
     product_id: Optional[str] = None
     product_code: Optional[str] = None
+    unit: Optional[str] = None
     min_per_bag: Optional[int] = None
     max_per_bag: Optional[int] = None
 
@@ -1700,6 +1713,13 @@ async def item_codes(user=Depends(get_current_user)):
     return {r["id"]: r["product_code"] for r in rows}
 
 
+@api_router.get("/items/units")
+async def item_units(user=Depends(get_current_user)):
+    """item_id -> selling unit (PCS / SET / KG / DOZEN / GRS). Items without one are PCS."""
+    rows = await db.items.find({"unit": {"$nin": [None, "", "PCS"]}}, {"_id": 0, "id": 1, "unit": 1}).to_list(10000)
+    return {r["id"]: r["unit"] for r in rows}
+
+
 @api_router.get("/items/by-code/{code}/usage")
 async def item_usage_by_code(code: str, user=Depends(get_current_user)):
     """Every party that got / ordered the SKU with this product code."""
@@ -1910,6 +1930,7 @@ async def create_item(body: ItemCreate, admin=Depends(require_action("add:produc
         "id": str(uuid.uuid4()),
         "name": name,
         "product_code": code,
+        "unit": _clean_unit(body.unit),
         "category": prod["name"],
         "product_id": body.product_id,
         "product_name": prod["name"],
@@ -1947,6 +1968,8 @@ async def update_item(iid: str, body: ItemEdit, user=Depends(require_action("edi
         update["name"] = nm
     if body.product_code is not None:
         update["product_code"] = await _clean_product_code(body.product_code, exclude_id=iid)
+    if body.unit is not None:
+        update["unit"] = _clean_unit(body.unit)
     if body.product_id is not None and body.product_id != existing.get("product_id"):
         prod = await db.products.find_one({"id": body.product_id}, {"_id": 0})
         if not prod:
@@ -8787,6 +8810,7 @@ async def ledger_preview_pdf(
 class SlipItemIn(BaseModel):
     item_name: Optional[str] = None
     item_code: Optional[str] = None
+    unit: Optional[str] = None
     description: Optional[str] = None
     quantity: Optional[float] = 0
     unit_price: Optional[float] = 0

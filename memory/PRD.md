@@ -49,3 +49,4 @@
 - 2026-12-26: Slip TOTAL/GST reduced 20% (17->14px, PDF 10.6pt); PDF totals col widened to 56mm, bill/cash col 45mm w/ 20mm pad.
 - 2026-12-26: Slip GR/Transport/Pvt.Mark/Bags block: labels+values bold, equal size (13px preview, 10pt PDF).
 - 2026-12-26: Slip title 'ESTIMATE (S)' -> 'ESTIMATE'.
+- 2026-12-26: Per-item selling unit (PCS/SET/KG/DOZEN/GRS, default PCS): items.unit, set in Products > Edit SKU; GET /api/items/units; slip Per column + PDF use it.

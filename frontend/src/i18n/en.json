@@ -412,7 +412,7 @@
     "addSkuMaxOptional": "Max per bag (optional — default {{def}})",
     "renameSku": "Rename SKU",
     "deleteSku": "Delete SKU",
-    "renameSkuTitle": "Rename SKU",
+    "renameSkuTitle": "Edit SKU",
     "renameSkuSub": "Edit the SKU name. Order history continues to reference this SKU by ID.",
     "deleteProductTitle": "Delete product?",
     "deleteSkuTitle": "Delete SKU?",

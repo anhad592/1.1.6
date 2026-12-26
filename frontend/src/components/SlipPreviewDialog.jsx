@@ -10,7 +10,7 @@ import ShareDocumentButtons from "@/components/ShareDocumentButtons";
 import { amountInWords } from "@/lib/numWords";
 
 // S.No | Item | Qty | Rate | Per | Amt — shared by the item table and the blank filler below it
-const EST_COLS = ["7%", "51%", "9%", "11%", "7%", "15%"];
+const EST_COLS = ["7%", "49%", "9%", "11%", "9%", "15%"];
 
 const fmtINR = (v) => Number(v || 0).toLocaleString("en-IN", { maximumFractionDigits: 2 });
 
@@ -27,10 +27,14 @@ function fmtDateOnly(iso) {
 // Printable dispatch slip preview. slipRow = { id, when, raw: dispatch }, party = customer.
 export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint = false }) {
   const [codes, setCodes] = useState({});
+  const [units, setUnits] = useState({}); // item_id -> PCS / SET / KG / DOZEN / GRS (missing = PCS)
   useEffect(() => {
     if (!slipRow) return;
     const done = () => { if (autoPrint) setTimeout(() => printElement("slip-print-area", "3mm", "A5 portrait"), 350); };
-    api.get("/items/codes").then(({ data }) => setCodes(data || {})).catch(() => setCodes({})).finally(done);
+    Promise.all([
+      api.get("/items/codes").then(({ data }) => setCodes(data || {})).catch(() => setCodes({})),
+      api.get("/items/units").then(({ data }) => setUnits(data || {})).catch(() => setUnits({})),
+    ]).finally(done);
   }, [slipRow, autoPrint]);
   // Fit the whole slip on screen (no scrolling): shrink it with CSS zoom.
   const headRef = useRef(null);
@@ -56,7 +60,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
     const id = requestAnimationFrame(fit);
     window.addEventListener("resize", fit);
     return () => { cancelAnimationFrame(id); window.removeEventListener("resize", fit); };
-  }, [slipRow, codes]);
+  }, [slipRow, codes, units]);
   return (
         <Dialog open={!!slipRow} onOpenChange={(o) => { if (!o) onClose(); }}>
           <DialogContent
@@ -176,7 +180,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                                   </td>
                                   <td className={`${cell} pt-1.5 text-right tabular-nums font-bold est-strong`}>{qty}</td>
                                   <td className={`${cell} pt-1.5 text-right tabular-nums font-bold est-strong`}>{net.toFixed(2)}</td>
-                                  <td className={`${cell} pt-1.5 text-center font-bold est-strong`}>PCS</td>
+                                  <td className={`${cell} pt-1.5 text-center font-bold est-strong ${(units[it.item_id] || "PCS").length > 3 ? "!text-[10px]" : ""}`} data-testid={`slip-item-unit-${i}`}>{units[it.item_id] || "PCS"}</td>
                                   <td className={`${cell} pt-1.5 text-right tabular-nums font-bold est-strong`}>{line.toFixed(2)}</td>
                                 </tr>
                               );
@@ -293,6 +297,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                       items: (slipRow.raw.items || []).map((it) => ({
                         item_name: it.item_name != null ? String(it.item_name) : null,
                         item_code: codes[it.item_id] || null,
+                        unit: units[it.item_id] || "PCS",
                         description:
                           it.description != null && it.description !== ""
                             ? String(it.description)
