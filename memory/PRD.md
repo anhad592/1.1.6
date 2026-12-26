@@ -53,3 +53,4 @@
 - 2026-12-26: Slip date/slip-no block +10% (13.2px / date 16.5px; PDF 9.35pt / 12.65pt).
 - 2026-12-26: Product codes removed from slip print/preview/PDF (still stored + shown elsewhere in software).
 - 2026-12-26: Products SKU row: actions column widened (sm:col-span-4, nowrap), bag input sm:col-span-2 — all 5 buttons on one line.
+- 2026-12-26: Slip labels BILL AMOUNT -> B AMOUNT, CASH AMOUNT -> C AMOUNT (slip only).

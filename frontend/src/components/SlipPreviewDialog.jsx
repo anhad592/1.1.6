@@ -204,9 +204,9 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                           </div>
                           {billRequired && (
                             <div className="border-t-2 border-black px-3 py-1.5 font-extrabold uppercase text-[12px]" data-testid="slip-bill-cash-box">
-                              <div className="flex justify-between gap-4"><span>Bill Amount</span><span className="tabular-nums mr-[3cm]" data-testid="slip-bill-amount">{fmtINR(billAmount)}.00</span></div>
+                              <div className="flex justify-between gap-4"><span>B Amount</span><span className="tabular-nums mr-[3cm]" data-testid="slip-bill-amount">{fmtINR(billAmount)}.00</span></div>
                               {cashAmount > 2 && (
-                                <div className="flex justify-between gap-4"><span>Cash Amount</span><span className="tabular-nums mr-[3cm]" data-testid="slip-cash-amount">{cashAmount.toLocaleString("en-IN")}.00</span></div>
+                                <div className="flex justify-between gap-4"><span>C Amount</span><span className="tabular-nums mr-[3cm]" data-testid="slip-cash-amount">{cashAmount.toLocaleString("en-IN")}.00</span></div>
                               )}
                             </div>
                           )}
