@@ -904,8 +904,9 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         party_cell.append(Paragraph(esc(party.get("address")).upper(), st("e_addr", 12, True)))
     if party.get("phone"):
         party_cell.append(Paragraph(f"Ph: {esc(party.get('phone'))}", s_norm))
-    date_cell = [Paragraph(f"Date: <font size='11.5'><b>{_fmt_date(date) if date else '—'}</b></font>", s_norm),
-                 Paragraph(f"Slip No.: <b>{esc(slip_no)}</b>", s_norm)]
+    s_date = st("e_date", 9.35, leading=14)  # date / slip no block (+10%)
+    date_cell = [Paragraph(f"Date: <font size='12.65'><b>{_fmt_date(date) if date else '—'}</b></font>", s_date),
+                 Paragraph(f"Slip No.: <b>{esc(slip_no)}</b>", s_date)]
     t_party = Table([[party_cell, date_cell]], colWidths=[W - 48 * mm, 48 * mm])
     t_party.setStyle(TableStyle(pad + [("BOX", (0, 0), (-1, -1), LW, colors.black),
                                        ("LINEBEFORE", (1, 0), (1, 0), LW, colors.black),

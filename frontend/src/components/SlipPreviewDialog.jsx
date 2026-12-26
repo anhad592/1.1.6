@@ -132,8 +132,8 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                           {party?.address && <div className="font-bold uppercase text-[15px] [-webkit-text-stroke:0.4px_#000]" data-testid="slip-party-address">{party.address}</div>}
                           {party?.phone && <div className="text-[11px]">Ph: {party.phone}</div>}
                         </div>
-                        <div className="border-l-2 border-black px-3 py-2 min-w-[150px]">
-                          <div className="flex gap-2 items-baseline"><span className="font-semibold">Date:</span><span className="font-extrabold text-[15px]" data-testid="slip-date">{fmtDateOnly(slipRow.when)}</span></div>
+                        <div className="border-l-2 border-black px-3 py-2 min-w-[165px] text-[13.2px]" data-testid="slip-date-block">
+                          <div className="flex gap-2 items-baseline"><span className="font-semibold">Date:</span><span className="font-extrabold text-[16.5px]" data-testid="slip-date">{fmtDateOnly(slipRow.when)}</span></div>
                           <div className="flex gap-2 items-baseline mt-0.5"><span className="font-semibold">Slip No.:</span><span className="font-mono font-bold" data-testid="slip-number">{slipRow.raw.slip_no ?? slipRow.id.slice(0,8).toUpperCase()}</span></div>
                         </div>
                       </div>
