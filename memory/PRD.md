@@ -42,3 +42,4 @@
 - 2026-12-26: Slip party name +20% (preview 14->17px, PDF 11->13.2pt).
 - 2026-12-26: Slip city line bold + 40% bigger (preview 12->17px w/ text-stroke, PDF 9->12.6pt bold).
 - 2026-12-26: Removed 'Duplicate Copy' from slip (preview/print/PDF).
+- 2026-12-26: Slip address line (often holds the city e.g. DELHI) bold + ~40% bigger (11->15px, PDF 12pt bold).
