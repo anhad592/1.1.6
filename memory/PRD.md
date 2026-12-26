@@ -39,3 +39,4 @@
 - 2026-12-25: Daily Report party header slimmer on phone: badge+city+transport+pricelist in one wrapping row; '₹ total · pcs' inline + compact Print button same row; less padding. Desktop unchanged.
 - 2026-12-25: Daily Report item table phone: tighter padding, 13px text, numbers nowrap — Line ₹ no longer cut off.
 - 2026-12-25: Purchase Center purchases list phone: compact card per purchase (date+amount, vendor+bill#, materials full width). Desktop table unchanged.
+- 2026-12-26: Slip party name +20% (preview 14->17px, PDF 11->13.2pt).

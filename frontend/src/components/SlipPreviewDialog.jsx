@@ -124,7 +124,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                       {/* Party + date */}
                       <div className="grid grid-cols-[1fr_auto] border-b-2 border-black">
                         <div className="px-3 py-2">
-                          <div className="font-extrabold text-[14px] uppercase" data-testid="slip-party-name">M/S {slipRow.raw.customer_name || party?.name || "—"}</div>
+                          <div className="font-extrabold text-[17px] uppercase" data-testid="slip-party-name">M/S {slipRow.raw.customer_name || party?.name || "—"}</div>
                           {city && <div className="font-bold uppercase">{city}</div>}
                           {party?.address && <div className="text-[11px]">{party.address}</div>}
                           {party?.phone && <div className="text-[11px]">Ph: {party.phone}</div>}

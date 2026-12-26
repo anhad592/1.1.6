@@ -873,7 +873,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
 
     s_title = st("e_title", 15, True)
     s_dup = st("e_dup", 8, True, 2)
-    s_party = st("e_party", 11, True)
+    s_party = st("e_party", 13.2, True)
     s_bold = st("e_bold", 9, True)
     s_norm = st("e_norm", 8.5)
     s_head = st("e_head", 8.5, True, 1)
