@@ -892,7 +892,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     LW = 1.2
 
     # ---- Title ----
-    t_title = Table([[Paragraph("ESTIMATE (S)", s_title)]], colWidths=[W])
+    t_title = Table([[Paragraph("ESTIMATE", s_title)]], colWidths=[W])
     t_title.setStyle(TableStyle(pad + [("BOX", (0, 0), (-1, -1), LW, colors.black), ("VALIGN", (0, 0), (-1, -1), "BOTTOM")]))
 
     # ---- Party / Date ----

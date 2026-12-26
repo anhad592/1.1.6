@@ -118,7 +118,7 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                     <div className="est-box border-2 border-black text-[12px] text-black flex flex-col" data-testid="slip-estimate-box">
                       {/* Title row */}
                       <div className="flex items-end justify-between border-b-2 border-black px-3 py-1.5">
-                        <div className="font-heading text-xl font-extrabold tracking-wide" data-testid="slip-title">ESTIMATE (S)</div>
+                        <div className="font-heading text-xl font-extrabold tracking-wide" data-testid="slip-title">ESTIMATE</div>
                       </div>
                       {/* Party + date */}
                       <div className="grid grid-cols-[1fr_auto] border-b-2 border-black">
