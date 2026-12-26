@@ -61,7 +61,7 @@
   }
   /* Estimate-style slip: the form box fills the A5 page, item columns run to the totals */
   #print-portal[data-page="a5"] #slip-print-area .est-box { flex: 1 1 auto !important; }
-  #print-portal[data-page="a5"] #slip-print-area .est-strong { font-size: 11px !important; }
+  #print-portal[data-page="a5"] #slip-print-area .est-strong { font-size: 12.65px !important; }
   #print-portal[data-page="a5"] #slip-print-area .est-items,
   #print-portal[data-page="a5"] #slip-print-area .est-filler { flex: 1 1 auto !important; }
   #print-portal[data-page="a5"] table { width: 100% !important; font-size: 10px !important; }

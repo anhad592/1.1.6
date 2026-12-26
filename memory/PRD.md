@@ -56,3 +56,4 @@
 - 2026-12-26: Slip labels BILL AMOUNT -> B AMOUNT, CASH AMOUNT -> C AMOUNT (slip only).
 - 2026-12-26: Slip labels now B/A and C/A.
 - 2026-12-26: Slip B/A + C/A amounts now in fixed columns right after the label (label 1.1cm, amount 2.8cm right-aligned; PDF 11mm/28mm).
+- 2026-12-26: Slip item rows +15% (screen 15px, A5 print 12.65px, PDF 9.8pt).

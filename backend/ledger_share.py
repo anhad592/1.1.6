@@ -878,10 +878,10 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     s_norm = st("e_norm", 8.5)
     s_head = st("e_head", 8.5, True, 1)
     s_cell = st("e_cell", 8.5)
-    s_cell_b = st("e_cell_b", 8.5, True)
+    s_cell_b = st("e_cell_b", 9.8, True)
     s_cell_r = st("e_cell_r", 8.5, False, 2)
-    s_cell_rb = st("e_cell_rb", 8.5, True, 2)
-    s_cell_c = st("e_cell_c", 8.5, False, 1)
+    s_cell_rb = st("e_cell_rb", 9.8, True, 2)
+    s_cell_c = st("e_cell_c", 9.8, True, 1)
     s_big = st("e_big", 12, True)
     s_tot = st("e_tot", 9.5, True)
     s_tot_r = st("e_tot_r", 9.5, True, 2)
@@ -913,7 +913,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
                                        ("VALIGN", (0, 0), (-1, -1), "TOP")]))
 
     # ---- Items ----
-    cw = [11 * mm, None, 13 * mm, 15 * mm, 13 * mm, 22 * mm]
+    cw = [10 * mm, None, 15 * mm, 15 * mm, 13 * mm, 25 * mm]
     cw[1] = W - sum(c for c in cw if c)
     rows: List[List[Any]] = [[Paragraph(h, s_head if h != "S.No." else st("e_sno", 7.5, True, 1)) for h in ("S.No.", "ITEM'S", "QTY.", "Rate", "Per", "AMT.")]]
     for i, it in enumerate(items, 1):
@@ -925,7 +925,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         if it.get("description"):
             name_cell.append(Paragraph(esc(it.get("description")).upper(), s_cell_b))
         rows.append([Paragraph(str(i), s_cell_c), name_cell, Paragraph(f"<b>{_fmt_num(qty)}</b>", s_cell_rb),
-                     Paragraph(f"{net:.2f}", s_cell_rb), Paragraph(esc(str(it.get("unit") or "PCS").upper()), st("e_cell_cb", 7.5 if len(str(it.get("unit") or "PCS")) > 3 else 8.5, True, 1)), Paragraph(f"{line:.2f}", s_cell_rb)])
+                     Paragraph(f"{net:.2f}", s_cell_rb), Paragraph(esc(str(it.get("unit") or "PCS").upper()), st("e_cell_cb", 8.6 if len(str(it.get("unit") or "PCS")) > 3 else 9.8, True, 1)), Paragraph(f"{line:.2f}", s_cell_rb)])
 
     def items_table(filler_h: float) -> Table:
         data = rows + ([["", "", "", "", "", ""]] if filler_h > 0 else [])
