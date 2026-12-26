@@ -938,6 +938,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
             *[("LINEAFTER", (c, 0), (c, -1), 0.6, colors.black) for c in range(5)],
             ("VALIGN", (0, 0), (-1, -1), "TOP"),
             ("LEFTPADDING", (0, 0), (0, -1), 1), ("RIGHTPADDING", (0, 0), (0, -1), 1),
+            ("LEFTPADDING", (4, 0), (4, -1), 1), ("RIGHTPADDING", (4, 0), (4, -1), 1),
         ]))
         return t
 
@@ -958,10 +959,10 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         bc = [[Paragraph("BILL AMOUNT", s_tot), Paragraph(money(bill_amount), s_tot_r)]]
         if cash_amount > 2:
             bc.append([Paragraph("CASH AMOUNT", s_tot), Paragraph(money(cash_amount), s_tot_r)])
-        bct = Table(bc, colWidths=[(W - right_w) * 0.55, (W - right_w) * 0.45 - 10])
-        # amounts sit 1 cm in from the column edge (closer to the labels)
+        bct = Table(bc, colWidths=[(W - right_w) - 10 - 55 * mm, 55 * mm])
+        # amounts sit 3 cm in from the column edge (closer to the labels)
         bct.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
-                                 ("RIGHTPADDING", (1, 0), (1, -1), 10 * mm),
+                                 ("RIGHTPADDING", (1, 0), (1, -1), 30 * mm),
                                  ("TOPPADDING", (0, 0), (-1, -1), 1), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
         left_rows.append([bct])
     left_t = Table(left_rows, colWidths=[W - right_w])
