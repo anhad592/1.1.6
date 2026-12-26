@@ -169,9 +169,6 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                                   <td className={`${cell} pt-1.5 text-center font-bold est-strong`}>{i + 1}</td>
                                   <td className={`${cell} pt-1.5`}>
                                     <div className="font-bold est-strong">
-                                      {codes[it.item_id] && (
-                                        <span className="font-mono-num font-bold mr-1.5" data-testid={`slip-item-code-${i}`}>[{codes[it.item_id]}]</span>
-                                      )}
                                       {it.item_name}
                                     </div>
                                     {it.description && (

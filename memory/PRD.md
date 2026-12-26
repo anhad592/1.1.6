@@ -51,3 +51,4 @@
 - 2026-12-26: Slip title 'ESTIMATE (S)' -> 'ESTIMATE'.
 - 2026-12-26: Per-item selling unit (PCS/SET/KG/DOZEN/GRS, default PCS): items.unit, set in Products > Edit SKU; GET /api/items/units; slip Per column + PDF use it.
 - 2026-12-26: Slip date/slip-no block +10% (13.2px / date 16.5px; PDF 9.35pt / 12.65pt).
+- 2026-12-26: Product codes removed from slip print/preview/PDF (still stored + shown elsewhere in software).

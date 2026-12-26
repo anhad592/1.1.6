@@ -920,9 +920,8 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
         qty = float(it.get("quantity") or 0)
         net = float(it.get("net_unit_price") or it.get("unit_price") or 0)
         line = float(it.get("line_value") or (net * qty))
-        code = str(it.get("item_code") or "").strip()
         nm = esc(it.get("item_name") or "—")
-        name_cell = [Paragraph(f"[{esc(code)}] {nm}" if code else nm, s_cell_b)]
+        name_cell = [Paragraph(nm, s_cell_b)]  # product code stays in the software, not printed on the slip
         if it.get("description"):
             name_cell.append(Paragraph(esc(it.get("description")).upper(), s_cell_b))
         rows.append([Paragraph(str(i), s_cell_c), name_cell, Paragraph(f"<b>{_fmt_num(qty)}</b>", s_cell_rb),
