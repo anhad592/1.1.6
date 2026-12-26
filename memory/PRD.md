@@ -54,3 +54,4 @@
 - 2026-12-26: Product codes removed from slip print/preview/PDF (still stored + shown elsewhere in software).
 - 2026-12-26: Products SKU row: actions column widened (sm:col-span-4, nowrap), bag input sm:col-span-2 — all 5 buttons on one line.
 - 2026-12-26: Slip labels BILL AMOUNT -> B AMOUNT, CASH AMOUNT -> C AMOUNT (slip only).
+- 2026-12-26: Slip labels now B/A and C/A.

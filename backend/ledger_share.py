@@ -961,9 +961,9 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
                                     ("TOPPADDING", (0, 0), (-1, -1), 0.5), ("BOTTOMPADDING", (0, 0), (-1, -1), 0.5)]))
     left_rows: List[List[Any]] = [[left_lines]]
     if bill_required:
-        bc = [[Paragraph("B AMOUNT", s_tot), Paragraph(money(bill_amount), s_tot_r)]]
+        bc = [[Paragraph("B/A", s_tot), Paragraph(money(bill_amount), s_tot_r)]]
         if cash_amount > 2:
-            bc.append([Paragraph("C AMOUNT", s_tot), Paragraph(money(cash_amount), s_tot_r)])
+            bc.append([Paragraph("C/A", s_tot), Paragraph(money(cash_amount), s_tot_r)])
         bct = Table(bc, colWidths=[(W - right_w) - 10 - 45 * mm, 45 * mm])
         # amounts sit 3 cm in from the column edge (closer to the labels)
         bct.setStyle(TableStyle([("LEFTPADDING", (0, 0), (-1, -1), 0), ("RIGHTPADDING", (0, 0), (-1, -1), 0),
