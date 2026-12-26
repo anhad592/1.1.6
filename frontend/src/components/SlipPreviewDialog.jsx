@@ -119,7 +119,6 @@ export default function SlipPreviewDialog({ slipRow, party, onClose, autoPrint =
                       {/* Title row */}
                       <div className="flex items-end justify-between border-b-2 border-black px-3 py-1.5">
                         <div className="font-heading text-xl font-extrabold tracking-wide" data-testid="slip-title">ESTIMATE (S)</div>
-                        <div className="text-[11px] font-semibold">Duplicate Copy</div>
                       </div>
                       {/* Party + date */}
                       <div className="grid grid-cols-[1fr_auto] border-b-2 border-black">
