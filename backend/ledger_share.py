@@ -899,7 +899,7 @@ def render_slip_pdf(payload: Dict[str, Any]) -> bytes:
     party_cell = [Paragraph(f"M/S {esc(party.get('name') or '—').upper()}", s_party)]
     city = ", ".join([x for x in [party.get("city"), party.get("location")] if x])
     if city:
-        party_cell.append(Paragraph(esc(city).upper(), s_bold))
+        party_cell.append(Paragraph(esc(city).upper(), st("e_city", 12.6, True)))
     if party.get("address"):
         party_cell.append(Paragraph(esc(party.get("address")), s_norm))
     if party.get("phone"):
